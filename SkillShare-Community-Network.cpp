@@ -34,3 +34,4 @@ void addMember(string names[], string skills[], int avail[][SLOTS], int &count)
     cout << "Member added!" << endl;
 }
 //function
+//project
