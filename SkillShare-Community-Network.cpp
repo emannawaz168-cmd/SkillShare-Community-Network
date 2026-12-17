@@ -3,3 +3,33 @@
 #include <string>
 #include <limits>
 
+using namespace std;
+
+const int MAX = 50;
+const int SLOTS = 3; // 0 = Morning, 1 = Afternoon, 2 = Evening
+
+// Function to add a member and their availability time slots
+void addMember(string names[], string skills[], int avail[][SLOTS], int &count)
+{
+    if (count >= MAX)
+    {
+        cout << "Network is full!" << endl;
+        return;
+    }
+ cout << "Enter name: ";
+    cin >> names[count];
+
+    cout << "Enter skill: ";
+    cin >> skills[count];
+
+    cout << "Availability (1 = Yes, 0 = No):" << endl;
+    cout << "  Morning: ";
+    cin >> avail[count][0];
+    cout << "  Afternoon: ";
+    cin >> avail[count][1];
+    cout << "  Evening: ";
+    cin >> avail[count][2];
+
+    count++;
+    cout << "Member added!" << endl;
+}
