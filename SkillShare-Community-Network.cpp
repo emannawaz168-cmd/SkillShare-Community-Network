@@ -33,3 +33,19 @@ void addMember(string names[], string skills[], int avail[][SLOTS], int &count)
     count++;
     cout << "Member added!" << endl;
 }
+// 2. Show all members
+void showMembers(string names[], string skills[], int avail[][SLOTS], int count)
+{
+    if (count == 0)
+    {
+        cout << "No members registered yet." << endl;
+        return;
+    }
+
+    cout << endl << "--- All Members ---" << endl;
+    for (int i = 0; i < count; i++)
+    {
+        cout << i + 1 << ". " << names[i] << " | Skill: " << skills[i]
+             << " | Slots [M/A/E]: " << avail[i][0] << "/" << avail[i][1] << "/" << avail[i][2] << endl;
+    }
+}
