@@ -33,7 +33,7 @@ void addMember(string names[], string skills[], int avail[][SLOTS], int &count)
     count++;
     cout << "Member added!" << endl;
 }
-// 2. Show all members
+// 2. Function For showing TThe members in Network
 void showMembers(string names[], string skills[], int avail[][SLOTS], int count)
 {
     if (count == 0)
