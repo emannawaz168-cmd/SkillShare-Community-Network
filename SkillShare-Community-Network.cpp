@@ -65,3 +65,22 @@ void searchSkill(string names[], string skills[], int count, string wanted, int 
 
     searchSkill(names, skills, count, wanted, index + 1, found);
 }
+// 4. Add a help request
+void addRequest(string reqNames[], string reqSkills[], int &reqCount)
+{
+    if (reqCount >= MAX)
+    {
+        cout << "Request list is full!" << endl;
+        return;
+    }
+
+    cout << "Enter your name: ";
+    cin >> reqNames[reqCount];
+
+    cout << "Enter skill you need help with: ";
+    cin >> reqSkills[reqCount];
+
+    reqCount++;
+    cout << "Help request posted!" << endl;
+}
+
