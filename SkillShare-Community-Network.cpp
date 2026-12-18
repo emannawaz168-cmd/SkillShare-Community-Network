@@ -49,3 +49,19 @@ void showMembers(string names[], string skills[], int avail[][SLOTS], int count)
              << " | Slots [M/A/E]: " << avail[i][0] << "/" << avail[i][1] << "/" << avail[i][2] << endl;
     }
 }
+// 3. Search skill using recursion
+void searchSkill(string names[], string skills[], int count, string wanted, int index, int &found)
+{
+    if (index == count)
+    {
+        return;
+    }
+
+    if (skills[index] == wanted)
+    {
+        cout << "Match found: " << names[index] << " can help with " << wanted << endl;
+        found++;
+    }
+
+    searchSkill(names, skills, count, wanted, index + 1, found);
+}
