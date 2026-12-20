@@ -187,4 +187,73 @@ void loadData(string names[], string skills[], int avail[][SLOTS], int &count,
         rFile.close();
     }
 }
+int main()
+{
+    string names[MAX], skills[MAX];
+    string reqNames[MAX], reqSkills[MAX];
+    int avail[MAX][SLOTS] = {0};
 
+    int memberCount = 0;
+    int reqCount = 0;
+    int choice;
+
+    loadData(names, skills, avail, memberCount, reqNames, reqSkills, reqCount);
+
+    do
+    {
+        cout << endl << "=== SKILLSHARE HELP NETWORK ===" << endl;
+        cout << "1. Register Member" << endl;
+        cout << "2. Show All Members" << endl;
+        cout << "3. Search Skill" << endl;
+        cout << "4. Post Help Request" << endl;
+        cout << "5. Match Requests" << endl;
+        cout << "6. Show Summary" << endl;
+        cout << "7. Save Data" << endl;
+        cout << "0. Exit & Save" << endl;
+        cout << "Enter choice: ";
+        cin >> choice;
+
+        switch (choice)
+        {
+            case 1:
+                addMember(names, skills, avail, memberCount);
+                break;
+            case 2:
+                showMembers(names, skills, avail, memberCount);
+                break;
+            case 3:
+            {
+                string wanted;
+                int found = 0;
+                cout << "Enter skill to search: ";
+                cin >> wanted;
+                searchSkill(names, skills, memberCount, wanted, 0, found);
+                if (found == 0)
+                {
+                    cout << "No member found with that skill." << endl;
+                }
+                break;
+            }
+            case 4:
+                addRequest(reqNames, reqSkills, reqCount);
+                break;
+            case 5:
+                matchRequests(names, skills, memberCount, reqNames, reqSkills, reqCount);
+                break;
+            case 6:
+                showSummary(&memberCount, &reqCount);
+                break;
+            case 7:
+                saveData(names, skills, avail, memberCount, reqNames, reqSkills, reqCount);
+                break;
+            case 0:
+                saveData(names, skills, avail, memberCount, reqNames, reqSkills, reqCount);
+                cout << "Goodbye!" << endl;
+                break;
+            default:
+                cout << "Invalid choice!" << endl;
+        }
+    } while (choice != 0);
+
+    return 0;
+}
