@@ -150,3 +150,41 @@ void saveData(string names[], string skills[], int avail[][SLOTS], int count,
 
     cout << "Saved to files!" << endl;
 }
+// 8. Load data from files
+void loadData(string names[], string skills[], int avail[][SLOTS], int &count,
+              string reqNames[], string reqSkills[], int &reqCount)
+{
+    ifstream mFile("members.txt");
+    count = 0;
+    if (mFile)
+    {
+        int n = 0;
+        if (mFile >> n)
+        {
+            for (int i = 0; i < n && i < MAX; i++)
+            {
+                mFile >> names[i] >> skills[i]
+                      >> avail[i][0] >> avail[i][1] >> avail[i][2];
+                count++;
+            }
+        }
+        mFile.close();
+    }
+
+    ifstream rFile("requests.txt");
+    reqCount = 0;
+    if (rFile)
+    {
+        int r = 0;
+        if (rFile >> r)
+        {
+            for (int i = 0; i < r && i < MAX; i++)
+            {
+                rFile >> reqNames[i] >> reqSkills[i];
+                reqCount++;
+            }
+        }
+        rFile.close();
+    }
+}
+
