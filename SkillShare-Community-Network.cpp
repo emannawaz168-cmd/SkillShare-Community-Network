@@ -121,3 +121,32 @@ void showSummary(int *memberPtr, int *reqPtr)
     cout << "Total Members : " << *memberPtr << endl;
     cout << "Total Requests: " << *reqPtr << endl;
 }
+// 7. Save data to files
+void saveData(string names[], string skills[], int avail[][SLOTS], int count,
+              string reqNames[], string reqSkills[], int reqCount)
+{
+    ofstream mFile("members.txt");
+    if (mFile)
+    {
+        mFile << count << endl;
+        for (int i = 0; i < count; i++)
+        {
+            mFile << names[i] << " " << skills[i] << " "
+                  << avail[i][0] << " " << avail[i][1] << " " << avail[i][2] << endl;
+        }
+        mFile.close();
+    }
+
+    ofstream rFile("requests.txt");
+    if (rFile)
+    {
+        rFile << reqCount << endl;
+        for (int i = 0; i < reqCount; i++)
+        {
+            rFile << reqNames[i] << " " << reqSkills[i] << endl;
+        }
+        rFile.close();
+    }
+
+    cout << "Saved to files!" << endl;
+}
