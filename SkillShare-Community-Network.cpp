@@ -84,7 +84,7 @@ void addRequest(string reqNames[], string reqSkills[], int &reqCount)
     cout << "Help request posted!" << endl;
 }
 
-// 5. Match requests with helpers
+// 5. Function to match requests with helpers
 void matchRequests(string names[], string skills[], int count, string reqNames[], string reqSkills[], int reqCount)
 {
     if (reqCount == 0)
@@ -113,4 +113,11 @@ void matchRequests(string names[], string skills[], int count, string reqNames[]
             cout << "  -> No helper available yet." << endl;
         }
     }
+}
+// 6. Function to show summary using pointers
+void showSummary(int *memberPtr, int *reqPtr)
+{
+    cout << endl << "--- Summary ---" << endl;
+    cout << "Total Members : " << *memberPtr << endl;
+    cout << "Total Requests: " << *reqPtr << endl;
 }
