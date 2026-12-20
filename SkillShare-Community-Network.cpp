@@ -150,7 +150,7 @@ void saveData(string names[], string skills[], int avail[][SLOTS], int count,
 
     cout << "Saved to files!" << endl;
 }
-// 8. Load data from files
+// 8. Function to load data from files
 void loadData(string names[], string skills[], int avail[][SLOTS], int &count,
               string reqNames[], string reqSkills[], int &reqCount)
 {
