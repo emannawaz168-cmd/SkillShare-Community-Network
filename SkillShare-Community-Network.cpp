@@ -84,3 +84,33 @@ void addRequest(string reqNames[], string reqSkills[], int &reqCount)
     cout << "Help request posted!" << endl;
 }
 
+// 5. Match requests with helpers
+void matchRequests(string names[], string skills[], int count, string reqNames[], string reqSkills[], int reqCount)
+{
+    if (reqCount == 0)
+    {
+        cout << "No help requests to match." << endl;
+        return;
+    }
+
+    cout << endl << "--- Request Matches ---" << endl;
+    for (int r = 0; r < reqCount; r++)
+    {
+        cout << reqNames[r] << " needs " << reqSkills[r] << ":" << endl;
+        bool hasMatch = false;
+
+        for (int m = 0; m < count; m++)
+        {
+            if (skills[m] == reqSkills[r])
+            {
+                cout << "  -> Helper: " << names[m] << endl;
+                hasMatch = true;
+            }
+        }
+
+        if (!hasMatch)
+        {
+            cout << "  -> No helper available yet." << endl;
+        }
+    }
+}
